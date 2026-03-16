@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Compass</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjik-Mv4neWUetuJwtV3IyZ-mfK6KuL_dBmQ&s" sizes="16×16" type="image/png" />  
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:system-ui;
+background:radial-gradient(circle at top,#1b2735,#090a0f);
+color:white;
+display:flex;
+justify-content:center;
+min-height:100vh;
+overflow:auto;
+}
+
+/* 星空 */
+
+#stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:0;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:.7;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2}
+to{opacity:1}
+}
+
+/* アプリ */
+
+.app{
+width:100%;
+max-width:420px;
+padding:25px;
+z-index:2;
+}
+
+/* タイトル */
+
+.title{
+font-size:26px;
+font-weight:600;
+margin-bottom:20px;
+letter-spacing:1px;
+}
+
+/* ガラスカード */
+
+.card{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:25px;
+margin-bottom:20px;
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:
+0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* コンパス */
+
+.compass{
+position:relative;
+width:260px;
+height:260px;
+margin:auto;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* ネオンリング */
+
+.ring{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:50%;
+border:3px solid rgba(255,255,255,0.2);
+box-shadow:
+0 0 25px rgba(0,200,255,.6),
+inset 0 0 30px rgba(0,200,255,.3);
+}
+
+/* ダイヤル */
+
+.dial{
+position:absolute;
+width:100%;
+height:100%;
+transition:transform .25s linear;
+}
+
+/* 方角 */
+
+.direction{
+position:absolute;
+font-size:14px;
+font-weight:bold;
+opacity:.9;
+}
+
+.n{top:10px;left:50%;transform:translateX(-50%)}
+.s{bottom:10px;left:50%;transform:translateX(-50%)}
+.e{right:10px;top:50%;transform:translateY(-50%)}
+.w{left:10px;top:50%;transform:translateY(-50%)}
+
+/* 中央 */
+
+.center{
+width:16px;
+height:16px;
+background:#ff3b3b;
+border-radius:50%;
+box-shadow:0 0 10px red;
+z-index:2;
+}
+
+/* 度数 */
+
+.heading{
+text-align:center;
+margin-top:20px;
+font-size:32px;
+font-weight:600;
+letter-spacing:1px;
+}
+
+.directionText{
+font-size:18px;
+opacity:.8;
+}
+
+/* データ */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:10px;
+}
+
+.dataBox{
+background:rgba(255,255,255,0.05);
+padding:12px;
+border-radius:12px;
+font-size:14px;
+}
+
+/* ボタン */
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+margin-top:15px;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 15px rgba(0,150,255,.7);
+}
+/* 流れ星 */
+
+/* 強化流れ星 */
+
+.shooting-star{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:
+0 0 6px white,
+0 0 20px white,
+0 0 40px rgba(200,220,255,0.9);
+animation:shoot 1.8s linear forwards;
+z-index:1;
+}
+
+.shooting-star::after{
+content:"";
+position:absolute;
+top:1px;
+left:-180px;
+width:180px;
+height:2px;
+background:linear-gradient(90deg,transparent,white,rgba(255,255,255,0));
+filter:blur(1px);
+}
+
+@keyframes shoot{
+
+0%{
+transform:translate(0,0) rotate(35deg);
+opacity:1;
+}
+
+100%{
+transform:translate(600px,600px) rotate(35deg);
+opacity:0;
+}
+
+}
+/* コンパス針 */
+
+.needle{
+position:absolute;
+width:8px;
+height:160px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:2;
+}
+
+.north{
+width:6px;
+height:80px;
+background:linear-gradient(#ff3b3b,#ff0000);
+clip-path:polygon(50% 0%,100% 100%,0% 100%);
+filter:drop-shadow(0 0 6px red);
+}
+
+.south{
+width:6px;
+height:80px;
+background:linear-gradient(#ddd,#888);
+clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+.center{
+width:16px;
+height:16px;
+background:white;
+border-radius:50%;
+position:absolute;
+z-index:3;
+box-shadow:0 0 10px rgba(255,255,255,.8);
+}
+/* 天の川 */
+
+.milkyway{
+position:fixed;
+top:-20%;
+left:-50%;
+width:200%;
+height:200%;
+pointer-events:none;
+opacity:0.35;
+background:
+radial-gradient(circle at 30% 40%, rgba(255,255,255,0.6) 0px, transparent 200px),
+radial-gradient(circle at 40% 50%, rgba(200,220,255,0.5) 0px, transparent 250px),
+radial-gradient(circle at 50% 60%, rgba(255,255,255,0.5) 0px, transparent 300px),
+radial-gradient(circle at 60% 55%, rgba(180,200,255,0.5) 0px, transparent 250px),
+radial-gradient(circle at 70% 50%, rgba(255,255,255,0.4) 0px, transparent 300px);
+filter:blur(60px);
+transform:rotate(-25deg);
+z-index:0;
+}
+</style>
+</head>
+
+<body>
+<div class="milkyway"></div>
+<div id="stars"></div>
+
+<div class="app">
+
+<div class="title">🧭 Compass Neo</div>
+
+<div class="card">
+
+<div class="compass">
+
+<div class="ring"></div>
+
+<div class="dial" id="dial">
+
+<div class="direction n">N</div>
+<div class="direction s">S</div>
+<div class="direction e">E</div>
+<div class="direction w">W</div>
+
+</div>
+<div class="needle">
+<div class="north"></div>
+<div class="south"></div>
+</div>
+<div class="center"></div>
+
+</div>
+
+<div class="heading">
+<span id="deg">0°</span>
+<div class="directionText" id="dir">N</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="grid">
+
+<div class="dataBox">📍 NL<br><span id="lat">--</span></div>
+<div class="dataBox">📍 EL<br><span id="lon">--</span></div>
+
+<div class="dataBox">⛰ 海抜<br><span id="alt">--</span></div>
+<div class="dataBox">📡 精度<br><span id="acc">--</span></div>
+
+<div class="dataBox">🚶 速度<br><span id="speed">--</span></div>
+
+</div>
+
+<button onclick="getLocation()">位置更新</button>
+<button onclick="startCompass()">コンパス開始</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* 星空 */
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<140;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+s.style.animationDuration=(2+Math.random()*4)+"s";
+stars.appendChild(s);
+}
+
+/* コンパス */
+
+const dial=document.getElementById("dial");
+const degText=document.getElementById("deg");
+const dirText=document.getElementById("dir");
+
+const dirs=[
+"N","NNE","NE","ENE",
+"E","ESE","SE","SSE",
+"S","SSW","SW","WSW",
+"W","WNW","NW","NNW"
+];
+
+function getDir(deg){
+return dirs[Math.round(deg/22.5)%16];
+}
+
+function updateCompass(deg){
+
+dial.style.transform=`rotate(${-deg}deg)`;
+
+degText.textContent=Math.round(deg)+"°";
+dirText.textContent=getDir(deg);
+
+}
+
+/* センサー */
+
+function startCompass(){
+
+if(typeof DeviceOrientationEvent!=="undefined" &&
+typeof DeviceOrientationEvent.requestPermission==="function"){
+
+DeviceOrientationEvent.requestPermission().then(r=>{
+if(r==="granted"){
+window.addEventListener("deviceorientation",e=>{
+updateCompass(360-e.alpha);
+});
+}
+});
+
+}else{
+
+window.addEventListener("deviceorientationabsolute",e=>{
+updateCompass(360-e.alpha);
+},true);
+
+/* PCデモ */
+
+setInterval(()=>{
+updateCompass((Date.now()/40)%360);
+},50);
+
+}
+
+}
+
+/* GPS */
+
+function getLocation(){
+
+navigator.geolocation.watchPosition(p=>{
+
+let c=p.coords;
+
+lat.textContent=c.latitude.toFixed(6);
+lon.textContent=c.longitude.toFixed(6);
+
+acc.textContent=Math.round(c.accuracy)+" m";
+
+if(c.altitude!==null)
+alt.textContent=c.altitude.toFixed(1)+" m";
+
+if(c.speed!==null)
+speed.textContent=(c.speed*3.6).toFixed(1)+" km/h";
+
+});
+
+}
+/* 流れ星生成 */
+
+function shootingStar(){
+
+if(!document.body.classList.contains("night")) return;
+
+let star=document.createElement("div");
+star.className="shooting-star";
+
+star.style.left=Math.random()*window.innerWidth+"px";
+star.style.top=Math.random()*200+"px";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},1500);
+
+}
+
+/* ランダム出現 */
+
+setInterval(()=>{
+
+if(Math.random()<0.35){
+shootingStar();
+}
+
+},3000);
+/* 強化流れ星 */
+
+function createMeteor(){
+
+if(!document.body.classList.contains("night")) return;
+
+let star=document.createElement("div");
+star.className="shooting-star";
+
+star.style.left=Math.random()*window.innerWidth+"px";
+star.style.top=Math.random()*window.innerHeight/2+"px";
+
+document.body.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},1800);
+
+}
+
+/* 流れ星頻度アップ */
+
+setInterval(()=>{
+
+let count=Math.floor(Math.random()*3)+1;
+
+for(let i=0;i<count;i++){
+
+setTimeout(createMeteor,i*300);
+
+}
+
+},2500);
+</script>
+
+</body>
+</html>
