@@ -307,10 +307,10 @@ z-index:0;
 
 <div class="dial" id="dial">
 
-<div class="direction n">N</div>
-<div class="direction s">S</div>
-<div class="direction e">E</div>
-<div class="direction w">W</div>
+<div class="direction n">北</div>
+<div class="direction s">南</div>
+<div class="direction e">東</div>
+<div class="direction w">西</div>
 
 </div>
 <div class="needle">
@@ -323,7 +323,7 @@ z-index:0;
 
 <div class="heading">
 <span id="deg">0°</span>
-<div class="directionText" id="dir">N</div>
+<div class="directionText" id="dir">北</div>
 </div>
 
 </div>
@@ -371,10 +371,10 @@ const degText=document.getElementById("deg");
 const dirText=document.getElementById("dir");
 
 const dirs=[
-"N","NNE","NE","ENE",
-"E","ESE","SE","SSE",
-"S","SSW","SW","WSW",
-"W","WNW","NW","NNW"
+"北","北北東","北東","東北東",
+"東","東南東","東南","南南東",
+"南","南南西","南西","西南西",
+"西","西南西","南西","北北西"
 ];
 
 function getDir(deg){
